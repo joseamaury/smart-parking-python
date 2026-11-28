@@ -2,7 +2,7 @@
 """Simulated parking payment operations."""
 
 from datetime import datetime, timezone
-
+from parking import save_parking_state
 from parking import parked_vehicles
 from pricing import calculate_parking_fee
 
@@ -31,6 +31,7 @@ def process_payment(ticket_id):
             vehicle["payment_status"] = "PAID"
             vehicle["payment_time"] = datetime.now(timezone.utc)
             vehicle["amount_paid"] = total_fee
+            save_parking_state()
 
             return (
                 "\n========== PAYMENT RECEIPT ==========\n"

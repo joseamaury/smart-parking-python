@@ -2,6 +2,7 @@
 """Vehicle registration and parking management operations."""
 
 from datetime import datetime, timezone
+from storage import save_data, load_data
 from pricing import calculate_parking_fee
 
 # Temporary storage for registered vehicles
@@ -12,6 +13,30 @@ PARKING_CAPACITY = 30
 
 # Sequential ticket counter
 ticket_counter = 0
+
+
+def save_parking_state():
+    """Save the current parking facility state."""
+
+    data = {
+        "ticket_counter": ticket_counter,
+        "parked_vehicles": parked_vehicles
+    }
+
+    save_data(data)
+
+def load_parking_state():
+    """Restore the parking facility state from storage."""
+
+    global ticket_counter
+
+    data = load_data()
+
+    parked_vehicles.clear()
+    parked_vehicles.extend(data["parked_vehicles"])
+
+    ticket_counter = data["ticket_counter"]
+
 
 
 def register_vehicle(license_plate):
@@ -45,6 +70,7 @@ def register_vehicle(license_plate):
     }
 
     parked_vehicles.append(vehicle)
+    save_parking_state()
 
     return (
         "\n========== PARKING TICKET ==========\n"
@@ -138,6 +164,7 @@ def validate_vehicle_exit(ticket_id):
             vehicle["exit_time"] = exit_time
 
             parked_vehicles.remove(vehicle)
+            save_parking_state()
 
             return (
                 "\n========== EXIT RECEIPT ==========\n"

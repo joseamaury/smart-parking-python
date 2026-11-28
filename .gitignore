@@ -19,6 +19,7 @@ htmlcov/
 
 # Local runtime data
 data/*.json
+data/*.tmp
 !data/sample_data.json
 
 # Operating system files

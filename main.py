@@ -7,8 +7,10 @@ from parking import (
     get_parked_vehicles,
     get_parking_fee,
     validate_vehicle_exit,
+    load_parking_state,
 )
 from payments import process_payment
+
 
 def display_menu():
     """Display the available parking management options."""
@@ -24,10 +26,21 @@ def display_menu():
     print("7. View parked vehicles")
     print("0. Exit")
     print("=" * 45)
+4
 
 
 def main():
     """Run the application's main menu."""
+
+    try: 
+        load_parking_state()
+
+    except RuntimeError as error:
+        print(f"\n{error}")
+        print("Application stopped to protect parking data.")
+        return
+
+
     while True:
         display_menu()
 
