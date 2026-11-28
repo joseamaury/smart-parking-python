@@ -26,6 +26,13 @@ The application is being built incrementally, with new features, improvements, a
 - List of currently parked vehicles
 - Input validation and basic error handling
 - UTC timestamps for parking operations
+- Persistent data storage using JSON
+- Automatic data loading on application startup
+- Sequential ticket IDs preserved across application sessions
+- Automatic saving after vehicle entry, payment, and exit
+- Datetime serialization and deserialization
+- Storage error handling and invalid JSON detection
+- Atomic file replacement to reduce data corruption risks
 
 ## Technologies Used
 
@@ -38,10 +45,12 @@ The application is being built incrementally, with new features, improvements, a
 
 ```text
 smart-parking-python/
+├── data/          # Local runtime data (generated automatically)
 ├── main.py        # Main application and interactive menu
 ├── parking.py     # Vehicle registration and parking management
 ├── pricing.py     # Parking fee calculations
 ├── payments.py    # Simulated payment processing
+├── storage.py     # JSON persistence and storage operations
 ├── README.md      # Project documentation
 └── .gitignore     # Git exclusions
 ```
@@ -80,7 +89,6 @@ Python 3 is required. No external packages are currently needed.
 
 ## Planned Improvements
 
-- Persistent data storage
 - Logging and improved error handling
 - Daily reports and CSV export
 - Automated unit tests
@@ -88,9 +96,30 @@ Python 3 is required. No external packages are currently needed.
 
 ## Current Limitations
 
-- Data is stored in memory and is lost when the application closes.
-- Ticket numbering resets when the application restarts.
 - Payments are simulated and do not connect to a payment provider.
+- The application is designed for single-instance execution.
+- Completed parking sessions are not yet retained in a historical archive.
+- Automated testing is not yet implemented.
+- Atomic file replacement reduces corruption risks but does not guarantee protection against all storage failures.
+
+## Data Persistence
+
+Parking records are automatically stored in a local JSON file.
+
+The application preserves:
+
+- Currently parked vehicles
+- Sequential ticket numbers
+- Entry timestamps
+- Payment status
+- Payment timestamps and amounts
+
+Data is automatically restored when the application starts.
+
+Atomic file replacement is used to reduce the risk of data
+corruption during write operations.
+
+Runtime data files are excluded from version control.
 
 ## Author
 
