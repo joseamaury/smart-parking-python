@@ -14,7 +14,6 @@ The application is being built incrementally, with new features, improvements, a
 
 - Vehicle registration using license plates
 - Automatic parking ticket generation
-- Unique sequential ticket IDs during each application session
 - Parking capacity management (30 spaces)
 - Parking duration and fee calculation
 - Hourly parking rate of €4.00
@@ -33,6 +32,15 @@ The application is being built incrementally, with new features, improvements, a
 - Datetime serialization and deserialization
 - Storage error handling and invalid JSON detection
 - Atomic file replacement to reduce data corruption risks
+- Persistent history of completed parking sessions
+- Daily parking statistics and operational reports
+- Real-time parking occupancy rate calculation
+- Daily vehicle entry and exit tracking
+- Daily payment and revenue tracking
+- CSV export of daily parking statistics
+- Automatic report directory creation
+- Backward compatibility with previous JSON data structures
+- CSV export error handling
 
 ## Technologies Used
 
@@ -45,12 +53,14 @@ The application is being built incrementally, with new features, improvements, a
 
 ```text
 smart-parking-python/
-├── data/          # Local runtime data (generated automatically)
+├── data/          # Automatically generated runtime data
+├── reports/       # Automatically generated CSV reports
 ├── main.py        # Main application and interactive menu
-├── parking.py     # Vehicle registration and parking management
+├── parking.py     # Vehicle and parking management
 ├── pricing.py     # Parking fee calculations
 ├── payments.py    # Simulated payment processing
 ├── storage.py     # JSON persistence and storage operations
+├── reports.py     # Daily statistics and CSV export
 ├── README.md      # Project documentation
 └── .gitignore     # Git exclusions
 ```
@@ -90,17 +100,26 @@ Python 3 is required. No external packages are currently needed.
 ## Planned Improvements
 
 - Logging and improved error handling
-- Daily reports and CSV export
 - Automated unit tests
 - Additional documentation and code improvements
+
 
 ## Current Limitations
 
 - Payments are simulated and do not connect to a payment provider.
 - The application is designed for single-instance execution.
-- Completed parking sessions are not yet retained in a historical archive.
 - Automated testing is not yet implemented.
-- Atomic file replacement reduces corruption risks but does not guarantee protection against all storage failures.
+- Historical records are only available from the introduction
+  of the parking history feature.
+- Daily vehicle statistics represent parking sessions,
+  not unique vehicles.
+- CSV reports contain aggregated daily statistics rather
+  than individual transaction records.
+- CSV export may fail if the destination file is locked
+  by another application.
+- Atomic JSON file replacement reduces corruption risks
+  but does not guarantee protection against all storage failures.
+
 
 ## Data Persistence
 
@@ -113,6 +132,9 @@ The application preserves:
 - Entry timestamps
 - Payment status
 - Payment timestamps and amounts
+- Completed parking sessions
+- Vehicle exit timestamps
+- Historical payment records
 
 Data is automatically restored when the application starts.
 
@@ -121,10 +143,44 @@ corruption during write operations.
 
 Runtime data files are excluded from version control.
 
+
+## Daily Reports and CSV Export
+
+The application provides daily operational and financial
+statistics based on active and completed parking sessions.
+
+Available metrics include:
+
+- Total parking capacity
+- Currently parked vehicles
+- Available parking spaces
+- Current occupancy rate
+- Parking sessions started today
+- Parking sessions completed today
+- Payments processed today
+- Total daily revenue
+
+All daily statistics are calculated using UTC timestamps.
+
+Reports can be exported to CSV files for further analysis
+using tools such as Microsoft Excel, Power BI, or Pandas.
+
+Exported reports are automatically stored in the `reports/`
+directory using the following naming convention:
+
+`daily_report_YYYY-MM-DD.csv`
+
+Exporting a report again on the same date replaces the
+previous daily report.
+
+Generated reports are excluded from version control.
+
+
 ## Author
 
 **José Amaury Machado Junior**
 
-GitHub: [joseamaury](https://github.com/joseamaury) LinkedIn: [joseamaury](https://www.linkedin.com/in/joseamaury/)
+- GitHub: [joseamaury](https://github.com/joseamaury)
+- LinkedIn: [joseamaury](https://www.linkedin.com/in/joseamaury/)
 
 This project is part of my professional development and transition into the technology industry.
