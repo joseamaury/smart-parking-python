@@ -25,3 +25,6 @@ data/*.tmp
 # Operating system files
 .DS_Store
 Thumbs.db
+
+# Generated parking reports
+reports/*.csv

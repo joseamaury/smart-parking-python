@@ -52,6 +52,10 @@ def save_data(data):
         "parked_vehicles": [
             serialize_vehicle(vehicle)
             for vehicle in data["parked_vehicles"]
+        ],
+        "parking_history": [
+        serialize_vehicle(vehicle)
+        for vehicle in data["parking_history"]
         ]
     }
 
@@ -87,12 +91,18 @@ def load_data():
             for vehicle in data["parked_vehicles"]
         ]
 
+        data["parking_history"] = [
+            deserialize_vehicle(vehicle)
+            for vehicle in data.get("parking_history", [])
+        ]
+
         return data
 
     except FileNotFoundError:
         return {
             "ticket_counter": 0,
-            "parked_vehicles": []
+            "parked_vehicles": [],
+            "parking_history": []
         }
 
     except json.JSONDecodeError as error:

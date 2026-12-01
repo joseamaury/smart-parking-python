@@ -10,6 +10,10 @@ from parking import (
     load_parking_state,
 )
 from payments import process_payment
+from reports import (
+    generate_daily_report,
+    export_daily_report
+)
 
 
 def display_menu():
@@ -24,6 +28,7 @@ def display_menu():
     print("5. Check parking availability")
     print("6. View daily report")
     print("7. View parked vehicles")
+    print("8. Export daily report to CSV")
     print("0. Exit")
     print("=" * 45)
 4
@@ -72,18 +77,20 @@ def main():
             result = validate_vehicle_exit(ticket_id)
             print(f"\n{result}")
 
-
         elif choice == "5":
             available = get_available_spaces()
             print(f"\nAvailable parking spaces: {available}")
 
+        elif choice == "6":
+            print(generate_daily_report())    
+
         elif choice == "7":
             report = get_parked_vehicles()
             print(f"\n{report}")
-
-        elif choice in ("4", "6"):
-            print(f"\nOption {choice} is not available yet.")
-
+            
+        elif choice == "8":
+            print(f"\n{export_daily_report()}")
+        
         else:
             print("\nInvalid option. Please try again.")
 

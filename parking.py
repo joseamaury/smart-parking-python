@@ -8,6 +8,9 @@ from pricing import calculate_parking_fee
 # Temporary storage for registered vehicles
 parked_vehicles = []
 
+# Storage for completed parking sessions
+parking_history = []
+
 # Maximum number of available parking spaces
 PARKING_CAPACITY = 30
 
@@ -20,10 +23,12 @@ def save_parking_state():
 
     data = {
         "ticket_counter": ticket_counter,
-        "parked_vehicles": parked_vehicles
+        "parked_vehicles": parked_vehicles,
+        "parking_history": parking_history
     }
 
     save_data(data)
+
 
 def load_parking_state():
     """Restore the parking facility state from storage."""
@@ -34,6 +39,9 @@ def load_parking_state():
 
     parked_vehicles.clear()
     parked_vehicles.extend(data["parked_vehicles"])
+
+    parking_history.clear()
+    parking_history.extend(data["parking_history"])
 
     ticket_counter = data["ticket_counter"]
 
@@ -163,6 +171,7 @@ def validate_vehicle_exit(ticket_id):
             vehicle["status"] = "EXITED"
             vehicle["exit_time"] = exit_time
 
+            parking_history.append(vehicle.copy())
             parked_vehicles.remove(vehicle)
             save_parking_state()
 
