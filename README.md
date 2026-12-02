@@ -6,9 +6,13 @@ This project is being developed as part of my Python learning journey, focusing 
 
 ## Project Status
 
-**In Development**
+## Project Status
 
-The application is being built incrementally, with new features, improvements, and documentation added throughout the development process.
+**Feature Complete — Preparing for v1.0.0**
+
+All core parking management features have been implemented
+and tested. The project is currently undergoing final
+documentation and release preparation.
 
 ## Current Features
 
@@ -41,6 +45,8 @@ The application is being built incrementally, with new features, improvements, a
 - Automatic report directory creation
 - Backward compatibility with previous JSON data structures
 - CSV export error handling
+- Automated unit testing using Python's unittest framework
+- Automated validation of parking pricing rules
 
 ## Technologies Used
 
@@ -49,12 +55,47 @@ The application is being built incrementally, with new features, improvements, a
 - Git and GitHub
 - Python standard library
 
+## Application Preview
+
+### Main Menu
+
+![Main Menu](screenshots/main-menu.png)
+
+Interactive command-line interface for managing parking operations.
+
+### Vehicle Registration
+
+![Vehicle Registration](screenshots/vehicle-entry.png)
+
+Vehicle registration with a unique sequential parking ticket and UTC timestamp.
+
+### Payment Processing
+
+![Payment Receipt](screenshots/payment-receipt.png)
+
+Simulated payment processing with automatic parking fee calculation and receipt generation.
+
+### Daily Report
+
+![Daily Report](screenshots/daily-report.png)
+
+Daily operational statistics, parking occupancy, vehicle activity and revenue tracking.
+
+### Automated Unit Tests
+
+![Unit Tests](screenshots/unit-tests.png)
+
+Automated pricing tests covering standard fees, hourly rounding and invalid parking durations.
+
 ## Project Structure
 
 ```text
 smart-parking-python/
 ├── data/          # Automatically generated runtime data
 ├── reports/       # Automatically generated CSV reports
+├── screenshots/   # Application screenshots
+├── tests/
+│   └── test_pricing.py  # Automated pricing tests
 ├── main.py        # Main application and interactive menu
 ├── parking.py     # Vehicle and parking management
 ├── pricing.py     # Parking fee calculations
@@ -87,6 +128,16 @@ python main.py
 
 Python 3 is required. No external packages are currently needed.
 
+### Running Automated Tests
+
+The project includes automated unit tests using Python's built-in unittest framework.
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+No additional dependencies are required.
+
 ## Parking Rules
 
 - Maximum parking capacity: 30 vehicles.
@@ -97,18 +148,20 @@ Python 3 is required. No external packages are currently needed.
 - Vehicles must have a PAID status before leaving.
 - Parking spaces become available again after vehicle exit.
 
-## Planned Improvements
+## Potential Future Enhancements
 
-- Logging and improved error handling
-- Automated unit tests
-- Additional documentation and code improvements
+- Application logging
+- Expanded automated test coverage
+- Type annotations
+- Database integration
+- Graphical user interface (GUI)
 
 
 ## Current Limitations
 
 - Payments are simulated and do not connect to a payment provider.
 - The application is designed for single-instance execution.
-- Automated testing is not yet implemented.
+- Automated test coverage is currently limited to core pricing rules.
 - Historical records are only available from the introduction
   of the parking history feature.
 - Daily vehicle statistics represent parking sessions,
