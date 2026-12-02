@@ -1,9 +1,8 @@
-
 """Simulated parking payment operations."""
 
 from datetime import datetime, timezone
-from parking import save_parking_state
-from parking import parked_vehicles
+
+from parking import parked_vehicles, save_parking_state
 from pricing import calculate_parking_fee
 
 
@@ -13,15 +12,11 @@ def process_payment(ticket_id):
     ticket_id = ticket_id.strip().upper()
 
     for vehicle in parked_vehicles:
-
         if vehicle["ticket_id"] == ticket_id:
-
             if vehicle["payment_status"] == "PAID":
                 return "Error: This ticket has already been paid."
 
-            result = calculate_parking_fee(
-                vehicle["entry_time"]
-            )
+            result = calculate_parking_fee(vehicle["entry_time"])
 
             if isinstance(result, str):
                 return result

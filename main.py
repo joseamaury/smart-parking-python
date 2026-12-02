@@ -1,19 +1,15 @@
-
 """Main entry point for the Smart Parking Management System."""
 
 from parking import (
-    register_vehicle,
     get_available_spaces,
     get_parked_vehicles,
     get_parking_fee,
-    validate_vehicle_exit,
     load_parking_state,
+    register_vehicle,
+    validate_vehicle_exit,
 )
 from payments import process_payment
-from reports import (
-    generate_daily_report,
-    export_daily_report
-)
+from reports import export_daily_report, generate_daily_report
 
 
 def display_menu():
@@ -31,20 +27,18 @@ def display_menu():
     print("8. Export daily report to CSV")
     print("0. Exit")
     print("=" * 45)
-4
 
 
 def main():
     """Run the application's main menu."""
 
-    try: 
+    try:
         load_parking_state()
 
     except RuntimeError as error:
         print(f"\n{error}")
         print("Application stopped to protect parking data.")
         return
-
 
     while True:
         display_menu()
@@ -55,13 +49,11 @@ def main():
             print("\nThank you for using Smart Parking!")
             break
 
-        
         elif choice == "1":
             license_plate = input("Enter license plate: ")
             result = register_vehicle(license_plate)
             print(f"\n{result}")
 
-        
         elif choice == "2":
             ticket_id = input("Enter ticket ID: ")
             result = get_parking_fee(ticket_id)
@@ -82,18 +74,17 @@ def main():
             print(f"\nAvailable parking spaces: {available}")
 
         elif choice == "6":
-            print(generate_daily_report())    
+            print(generate_daily_report())
 
         elif choice == "7":
             report = get_parked_vehicles()
             print(f"\n{report}")
-            
+
         elif choice == "8":
             print(f"\n{export_daily_report()}")
-        
+
         else:
             print("\nInvalid option. Please try again.")
-
 
 
 if __name__ == "__main__":

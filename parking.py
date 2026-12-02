@@ -1,9 +1,9 @@
-
 """Vehicle registration and parking management operations."""
 
 from datetime import datetime, timezone
-from storage import save_data, load_data
+
 from pricing import calculate_parking_fee
+from storage import load_data, save_data
 
 # Temporary storage for registered vehicles
 parked_vehicles = []
@@ -24,7 +24,7 @@ def save_parking_state():
     data = {
         "ticket_counter": ticket_counter,
         "parked_vehicles": parked_vehicles,
-        "parking_history": parking_history
+        "parking_history": parking_history,
     }
 
     save_data(data)
@@ -44,7 +44,6 @@ def load_parking_state():
     parking_history.extend(data["parking_history"])
 
     ticket_counter = data["ticket_counter"]
-
 
 
 def register_vehicle(license_plate):
@@ -74,7 +73,7 @@ def register_vehicle(license_plate):
         "license_plate": license_plate,
         "entry_time": entry_time,
         "status": "PARKED",
-        "payment_status": "UNPAID"
+        "payment_status": "UNPAID",
     }
 
     parked_vehicles.append(vehicle)
@@ -91,12 +90,10 @@ def register_vehicle(license_plate):
     )
 
 
-
 def get_available_spaces():
     """Return the number of available parking spaces."""
 
     return PARKING_CAPACITY - len(parked_vehicles)
-
 
 
 def get_parked_vehicles():
@@ -123,8 +120,6 @@ def get_parked_vehicles():
     return report
 
 
-
-
 def get_parking_fee(ticket_id):
     """Calculate the parking fee and display the payment status."""
 
@@ -132,10 +127,7 @@ def get_parking_fee(ticket_id):
 
     for vehicle in parked_vehicles:
         if vehicle["ticket_id"] == ticket_id:
-
-            result = calculate_parking_fee(
-                vehicle["entry_time"]
-            )
+            result = calculate_parking_fee(vehicle["entry_time"])
 
             if isinstance(result, str):
                 return result
@@ -162,7 +154,6 @@ def validate_vehicle_exit(ticket_id):
 
     for vehicle in parked_vehicles:
         if vehicle["ticket_id"] == ticket_id:
-
             if vehicle["payment_status"] != "PAID":
                 return "Error: Payment required before exit."
 

@@ -1,4 +1,3 @@
-
 """Parking duration and pricing calculations."""
 
 from datetime import datetime, timezone
@@ -30,5 +29,5 @@ def calculate_parking_fee(entry_time, exit_time=None):
     return {
         "duration": duration,
         "charged_hours": charged_hours,
-        "total_fee": total_fee
+        "total_fee": total_fee,
     }
