@@ -5,13 +5,13 @@ from datetime import datetime, timezone
 from pricing import calculate_parking_fee
 from storage import load_data, save_data
 
-# Temporary storage for registered vehicles
+# In-memory storage for currently parked vehicles
 parked_vehicles = []
 
 # Storage for completed parking sessions
 parking_history = []
 
-# Maximum number of available parking spaces
+# Maximum parking capacity
 PARKING_CAPACITY = 30
 
 # Sequential ticket counter
