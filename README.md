@@ -2,17 +2,17 @@
 
 A Python-based command-line application designed to simulate the daily operations of a private parking facility in Dublin, Ireland.
 
-This project is being developed as part of my Python learning journey, focusing on practical programming skills, modular development, and real-world problem-solving.
+This project was developed as part of my Python learning journey, focusing on practical programming skills, modular development, and real-world problem-solving.
 
 ## Project Status
 
-## Project Status
+**v1.0.0 — Stable Release**
 
-**Feature Complete — Preparing for v1.0.0**
+All core parking management features have been implemented,
+tested and documented.
 
-All core parking management features have been implemented
-and tested. The project is currently undergoing final
-documentation and release preparation.
+The first stable version is complete and available for
+educational and portfolio purposes.
 
 ## Current Features
 
